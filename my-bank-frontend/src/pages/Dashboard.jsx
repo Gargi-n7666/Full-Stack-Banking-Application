@@ -1,6 +1,6 @@
 
 import React from "react";
-import Sidebar from "../components/Sidebar";
+
 import TopNavbar from "../components/TopNavbar";
 import WelcomeSection from "../components/WelcomeSection";
 import BalanceCard from "../components/BalanceCard";
@@ -13,7 +13,7 @@ function Dashboard() {
     return (
         <div className="dashboard-layout">
 
-            <Sidebar />
+           
 
             <main className="dashboard-content">
 

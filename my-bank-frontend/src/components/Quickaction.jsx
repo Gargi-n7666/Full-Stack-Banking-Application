@@ -13,9 +13,10 @@ function Quickaction() {
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
 
+    // Only Add Money and Withdraw Money options
     const actions = [
         {
-            title: "Deposit Money",
+            title: "Add Money",
             description: "Add money to your account",
             icon: "＋",
             color: "deposit",
@@ -27,29 +28,10 @@ function Quickaction() {
             icon: "－",
             color: "withdraw",
             type: "withdraw"
-        },
-        {
-            title: "Transactions",
-            description: "View your transaction history",
-            icon: "⇄",
-            color: "transactions",
-            path: "/transactions"
-        },
-        {
-            title: "My Profile",
-            description: "Manage your account details",
-            icon: "♙",
-            color: "profile",
-            path: "/profile"
         }
     ];
 
     const handleActionClick = (action) => {
-        if (action.path) {
-            navigate(action.path);
-            return;
-        }
-
         setActiveAction((current) =>
             current === action.type ? null : action.type
         );
@@ -64,7 +46,11 @@ function Quickaction() {
 
         const transactionAmount = Number(amount);
 
-        if (!amount || !Number.isFinite(transactionAmount) || transactionAmount <= 0) {
+        if (
+            !amount ||
+            !Number.isFinite(transactionAmount) ||
+            transactionAmount <= 0
+        ) {
             setError("Please enter a valid amount greater than zero.");
             return;
         }
@@ -88,10 +74,18 @@ function Quickaction() {
             }
 
             if (activeAction === "deposit") {
-                await TransactionService.deposit(customer.id, transactionAmount);
+                await TransactionService.deposit(
+                    customer.id,
+                    transactionAmount
+                );
+
                 setSuccess("Money deposited successfully!");
-            } else {
-                await TransactionService.withdraw(customer.id, transactionAmount);
+            } else if (activeAction === "withdraw") {
+                await TransactionService.withdraw(
+                    customer.id,
+                    transactionAmount
+                );
+
                 setSuccess("Money withdrawn successfully!");
             }
 
@@ -119,7 +113,10 @@ function Quickaction() {
 
             <div className="quick-actions-header">
                 <div>
-                    <p className="quick-actions-subtitle">BANKING SERVICES</p>
+                    <p className="quick-actions-subtitle">
+                        BANKING SERVICES
+                    </p>
+
                     <h2>Quick Actions</h2>
                 </div>
             </div>
@@ -145,9 +142,7 @@ function Quickaction() {
                         </div>
 
                         <span className="quick-action-arrow">
-                            {action.type
-                                ? activeAction === action.type ? "−" : "→"
-                                : "→"}
+                            {activeAction === action.type ? "−" : "→"}
                         </span>
                     </button>
                 ))}
@@ -165,7 +160,7 @@ function Quickaction() {
 
                             <h3>
                                 {activeAction === "deposit"
-                                    ? "Deposit Money"
+                                    ? "Add Money"
                                     : "Withdraw Money"}
                             </h3>
 
@@ -214,11 +209,15 @@ function Quickaction() {
                         </div>
 
                         {error && (
-                            <p className="transaction-error">{String(error)}</p>
+                            <p className="transaction-error">
+                                {String(error)}
+                            </p>
                         )}
 
                         {success && (
-                            <p className="transaction-success">{success}</p>
+                            <p className="transaction-success">
+                                {success}
+                            </p>
                         )}
 
                         <button
