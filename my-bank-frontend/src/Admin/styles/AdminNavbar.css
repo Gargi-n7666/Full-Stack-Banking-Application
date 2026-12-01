@@ -1,0 +1,59 @@
+
+.admin-navbar {
+    height: 82px;
+    padding: 0 35px;
+    background: #ffffff;
+    border-bottom: 1px solid #e8edf3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-navbar-left h3 {
+    color: #102b49;
+    font-size: 17px;
+    margin: 0;
+}
+
+.admin-navbar-left p {
+    color: #8994a2;
+    font-size: 12px;
+    margin: 5px 0 0;
+}
+
+.admin-navbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-navbar-avatar {
+    width: 42px;
+    height: 42px;
+    background: #f7f0df;
+    color: #b18a36;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.admin-navbar-user h4 {
+    color: #102b49;
+    font-size: 13px;
+    margin: 0;
+}
+
+.admin-navbar-user p {
+    color: #8994a2;
+    font-size: 11px;
+    margin: 4px 0 0;
+}
+
+@media (max-width: 600px) {
+    .admin-navbar {
+        padding: 0 15px;
+    }
+}

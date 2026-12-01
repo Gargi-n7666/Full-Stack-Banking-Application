@@ -1,0 +1,35 @@
+
+# Eclipse workspace
+.metadata/
+.settings/
+.project
+.classpath
+
+# React frontend
+my-bank-frontend/node_modules/
+my-bank-frontend/dist/
+my-bank-frontend/.env
+my-bank-frontend/.env.*
+
+# Spring Boot backend
+My_Bank_Backend/target/
+My_Bank_Backend/.settings/
+My_Bank_Backend/.project
+My_Bank_Backend/.classpath
+
+# IDE files
+.idea/
+.vscode/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Java
+*.class
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

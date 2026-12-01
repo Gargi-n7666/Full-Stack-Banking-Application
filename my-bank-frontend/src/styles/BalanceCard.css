@@ -1,0 +1,317 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap");
+
+.balance-card {
+    position: relative;
+    width: 100%;
+    min-height: 245px;
+    padding: 28px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    font-family: "DM Sans", sans-serif;
+    color: #19191d;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff 0%,
+        #fbfaff 55%,
+        #f5f1fa 100%
+    );
+
+    border: 1px solid rgba(225, 220, 235, 0.75);
+    border-radius: 24px;
+
+    box-shadow:
+        0 12px 35px rgba(40, 32, 65, 0.06),
+        0 3px 10px rgba(40, 32, 65, 0.025);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Soft decorative gradient artwork */
+
+.balance-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 210px;
+    height: 210px;
+
+    top: 35px;
+    right: -45px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #f7a6d6 0%,
+        #c5a9ff 35%,
+        #8edcf5 65%,
+        #ffd3a7 100%
+    );
+
+    filter: blur(2px);
+    opacity: 0.9;
+}
+
+/* Inner glowing ring */
+
+.balance-card::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 155px;
+    height: 155px;
+
+    top: 62px;
+    right: -18px;
+
+    border-radius: 50%;
+
+    border: 16px solid rgba(255, 255, 255, 0.35);
+
+    transform: rotate(-25deg);
+
+    box-shadow:
+        inset 0 0 25px rgba(255, 255, 255, 0.3),
+        0 0 20px rgba(180, 145, 240, 0.15);
+}
+
+.balance-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 18px 42px rgba(40, 32, 65, 0.09),
+        0 5px 14px rgba(40, 32, 65, 0.04);
+}
+
+/* Top section */
+
+.balance-card-top {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.balance-label {
+    margin: 0 0 13px;
+
+    color: #777681;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+}
+
+.balance-card-top h2 {
+    margin: 0;
+
+    color: #19191d;
+
+    font-size: clamp(26px, 3vw, 35px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* Currency icon */
+
+.balance-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+
+    font-size: 23px;
+    font-weight: 700;
+
+    background: linear-gradient(
+        135deg,
+        #19191d,
+        #393642
+    );
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 6px 15px rgba(25, 25, 29, 0.15);
+}
+
+/* Bottom account details */
+
+.balance-card-bottom {
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+    grid-template-columns: 1fr 1.3fr auto;
+
+    align-items: end;
+    gap: 18px;
+
+    padding-top: 24px;
+    margin-top: 28px;
+
+    border-top: 1px solid rgba(220, 216, 230, 0.7);
+}
+
+.balance-card-bottom > div p {
+    margin: 0 0 8px;
+
+    color: #898793;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.balance-card-bottom h4 {
+    margin: 0;
+
+    color: #25242a;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* Active status */
+
+.balance-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 8px 12px;
+
+    color: #21865b;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    background: rgba(54, 190, 130, 0.1);
+    border: 1px solid rgba(54, 190, 130, 0.15);
+
+    border-radius: 30px;
+}
+
+.balance-status span {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+
+    background: #35bd82;
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 3px rgba(53, 189, 130, 0.12);
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .balance-card {
+        padding: 24px;
+        min-height: 230px;
+    }
+
+    .balance-card-bottom {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .balance-status {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .balance-card {
+        min-height: 220px;
+        padding: 22px;
+
+        border-radius: 20px;
+    }
+
+    .balance-card::before {
+        width: 160px;
+        height: 160px;
+
+        top: 45px;
+        right: -55px;
+    }
+
+    .balance-card::after {
+        width: 115px;
+        height: 115px;
+
+        top: 65px;
+        right: -28px;
+
+        border-width: 12px;
+    }
+
+    .balance-card-top h2 {
+        font-size: 27px;
+    }
+
+    .balance-icon {
+        width: 40px;
+        height: 40px;
+
+        font-size: 20px;
+        border-radius: 13px;
+    }
+
+    .balance-card-bottom {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+
+        padding-top: 20px;
+        margin-top: 22px;
+    }
+
+    .balance-card-bottom h4 {
+        font-size: 12px;
+    }
+
+    .balance-card-bottom > div p {
+        font-size: 8px;
+    }
+
+    .balance-status {
+        grid-column: 1 / -1;
+    }
+}

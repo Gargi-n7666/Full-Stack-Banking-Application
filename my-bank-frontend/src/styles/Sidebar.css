@@ -1,0 +1,388 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap");
+
+/* =================================
+   SIDEBAR
+================================= */
+
+.sidebar {
+    width: 245px;
+    min-width: 245px;
+    height: 100vh;
+
+    position: sticky;
+    top: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px 20px;
+
+    box-sizing: border-box;
+
+    font-family: "DM Sans", sans-serif;
+
+    color: #ffffff;
+
+    background: #19191d;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* =================================
+   BRAND
+================================= */
+
+.sidebar-brand {
+    padding: 5px 13px 34px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-brand h2 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+}
+
+.sidebar-brand h2 span {
+    color: #b8a3ff;
+}
+
+.sidebar-brand p {
+    margin: 7px 0 0;
+
+    color: #8d8b98;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* =================================
+   MENU
+================================= */
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    margin-top: 34px;
+}
+
+.sidebar-heading {
+    margin: 0 0 13px;
+    padding: 0 13px;
+
+    color: #777582;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+/* =================================
+   NAVIGATION LINKS
+================================= */
+
+.sidebar-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 47px;
+
+    gap: 14px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    color: #aaa8b5;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+    text-align: left;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 13px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Link icon */
+
+.sidebar-link > span {
+    width: 23px;
+    height: 23px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #8f8c9c;
+
+    font-size: 19px;
+    font-weight: 500;
+
+    transition: color 0.2s ease;
+}
+
+/* Hover */
+
+.sidebar-link:hover {
+    color: #ffffff;
+
+    background: rgba(255, 255, 255, 0.055);
+
+    transform: translateX(2px);
+}
+
+.sidebar-link:hover > span {
+    color: #c4b4ff;
+}
+
+/* Active NavLink */
+
+.sidebar-link.active {
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        rgba(151, 126, 230, 0.22),
+        rgba(126, 102, 205, 0.12)
+    );
+
+    box-shadow:
+        inset 0 0 0 1px rgba(177, 155, 255, 0.12);
+}
+
+.sidebar-link.active > span {
+    color: #c1adff;
+}
+
+/* Active left indicator */
+
+.sidebar-link.active::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 13px;
+
+    width: 3px;
+    height: 21px;
+
+    background: #b6a0ff;
+
+    border-radius: 0 5px 5px 0;
+}
+
+/* =================================
+   BUTTON LINKS
+================================= */
+
+.sidebar-action-link {
+    appearance: none;
+}
+
+/* =================================
+   BOTTOM SECTION
+================================= */
+
+.sidebar-bottom {
+    margin-top: auto;
+
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* =================================
+   LOGOUT
+================================= */
+
+.sidebar-logout {
+    display: flex;
+    align-items: center;
+
+    min-height: 47px;
+
+    gap: 14px;
+
+    padding: 0 14px;
+
+    color: #aaa8b5;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    border-radius: 13px;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+.sidebar-logout span {
+    width: 23px;
+    height: 23px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #8f8c9c;
+
+    font-size: 19px;
+
+    transition: color 0.2s ease;
+}
+
+.sidebar-logout:hover {
+    color: #ffb6c2;
+
+    background: rgba(255, 120, 145, 0.08);
+}
+
+.sidebar-logout:hover span {
+    color: #ffb6c2;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+
+        padding: 26px 16px;
+    }
+
+    .sidebar-brand {
+        padding-left: 12px;
+    }
+
+    .sidebar-link {
+        gap: 11px;
+        padding: 0 12px;
+    }
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 75px;
+        min-width: 75px;
+
+        padding: 25px 10px;
+    }
+
+    .sidebar-brand {
+        padding: 5px 0 25px;
+
+        text-align: center;
+    }
+
+    .sidebar-brand h2 {
+        font-size: 21px;
+        letter-spacing: -1px;
+    }
+
+    .sidebar-brand p {
+        display: none;
+    }
+
+    .sidebar-menu {
+        margin-top: 25px;
+    }
+
+    .sidebar-heading {
+        display: none;
+    }
+
+    .sidebar-link {
+        justify-content: center;
+
+        gap: 0;
+
+        padding: 0;
+
+        font-size: 0;
+    }
+
+    .sidebar-link > span {
+        font-size: 21px;
+    }
+
+    .sidebar-link.active::before {
+        left: -10px;
+    }
+
+    .sidebar-logout {
+        justify-content: center;
+
+        gap: 0;
+        padding: 0;
+
+        font-size: 0;
+    }
+
+    .sidebar-logout span {
+        font-size: 21px;
+    }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 480px) {
+    .sidebar {
+        width: 62px;
+        min-width: 62px;
+
+        padding: 20px 7px;
+    }
+
+    .sidebar-brand h2 {
+        font-size: 18px;
+    }
+
+    .sidebar-link {
+        min-height: 43px;
+    }
+
+    .sidebar-link > span {
+        font-size: 19px;
+    }
+}

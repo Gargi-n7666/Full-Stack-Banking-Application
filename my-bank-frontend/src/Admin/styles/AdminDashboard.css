@@ -1,0 +1,125 @@
+
+.admin-dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f4f6fa;
+    font-family: Arial, sans-serif;
+}
+
+.admin-dashboard-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-dashboard-content {
+    padding: 35px;
+}
+
+.admin-dashboard-heading {
+    margin-bottom: 30px;
+}
+
+.admin-dashboard-heading p {
+    color: #bd963d;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.admin-dashboard-heading h1 {
+    color: #102b49;
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.admin-dashboard-heading span {
+    color: #7a8797;
+    font-size: 14px;
+}
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.admin-stat-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e8edf3;
+    box-shadow: 0 5px 20px rgba(20, 40, 70, 0.04);
+}
+
+.admin-stat-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f0df;
+    color: #b18a36;
+    border-radius: 10px;
+    font-size: 22px;
+}
+
+.admin-stat-card p {
+    color: #7b8795;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.admin-stat-card h2 {
+    color: #102b49;
+    font-size: 27px;
+    margin: 8px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-dashboard-welcome {
+    background: #ffffff;
+    margin-top: 30px;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e8edf3;
+}
+
+.admin-dashboard-welcome h2 {
+    color: #102b49;
+}
+
+.admin-dashboard-welcome p {
+    color: #7b8795;
+    line-height: 1.6;
+}
+
+.admin-dashboard-welcome button {
+    background: #102b49;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.admin-dashboard-welcome button:hover {
+    background: #bd963d;
+    color: #071426;
+}
+
+@media (max-width: 900px) {
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-dashboard-content {
+        padding: 20px;
+    }
+
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
