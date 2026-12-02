@@ -1,7 +1,7 @@
 
 package com.example.demo.DTO;
 
-public class AdminAccountDTO {
+public class  {
 
     private Integer id;
     private String name;
